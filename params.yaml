@@ -1,0 +1,18 @@
+data:
+  chunksize: 50000
+  schema_rows: 1000
+  row_cap: 300000
+features:
+  input:
+    - cpu_request
+    - mem_request
+    - cpu_limit
+    - mem_limit
+    - runtime_minutes
+    - controller_kind
+  target: cpu_usage
+train:
+  test_size: 0.2
+model:
+  alpha: 0.1
+  l1_ratio: 0.5

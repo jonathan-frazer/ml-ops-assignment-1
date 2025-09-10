@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# DVC/MLflow artifacts
+mlruns/
+
+# OS
+*.DS_Store
+
+

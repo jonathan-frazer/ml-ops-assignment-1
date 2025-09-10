@@ -1,0 +1,40 @@
+schema: '2.0'
+stages:
+  inspect:
+    cmd: python src/inspect_data.py --csv "data/raw/data-1756126612050.csv" --n 
+      10
+    deps:
+    - path: data/raw/data-1756126612050.csv
+      hash: md5
+      md5: 448de498a9f801b2a2f00c733ae192f5
+      size: 310056916
+    - path: src/inspect_data.py
+      hash: md5
+      md5: 1ebf8fb881c40c930bc4bd7b950e73a6
+      size: 897
+    outs:
+    - path: data/inspect/head_preview.txt
+      hash: md5
+      md5: f8796ca214760de8069129b13e6de0a9
+      size: 8064
+  train:
+    cmd: python src/train.py --csv "data/raw/data-1756126612050.csv" --params 
+      params.yaml
+    deps:
+    - path: data/raw/data-1756126612050.csv
+      hash: md5
+      md5: 448de498a9f801b2a2f00c733ae192f5
+      size: 310056916
+    - path: params.yaml
+      hash: md5
+      md5: 8037a7b8d3de2baca8bb82a1fb3889e6
+      size: 292
+    - path: src/train.py
+      hash: md5
+      md5: 31fe6b611dab3fa61e642af089a173a3
+      size: 4637
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: 9e093f487d9e4e25d3b7d940a7b2abe6
+      size: 3505

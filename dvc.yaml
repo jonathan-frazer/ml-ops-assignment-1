@@ -1,0 +1,18 @@
+stages:
+  inspect:
+    cmd: python src/inspect_data.py --csv "data/raw/data-1756126612050.csv" --n 10
+    deps:
+      - src/inspect_data.py
+      - data/raw/data-1756126612050.csv
+    outs:
+      - data/inspect/head_preview.txt:
+          cache: false
+  train:
+    cmd: python src/train.py --csv "data/raw/data-1756126612050.csv" --params params.yaml
+    deps:
+      - src/train.py
+      - params.yaml
+      - data/raw/data-1756126612050.csv
+    outs:
+      - models/model.joblib:
+          cache: false
